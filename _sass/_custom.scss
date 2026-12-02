@@ -1,0 +1,488 @@
+/*******************************************************************************
+ * Site-specific styles (loaded last from assets/css/main.scss).
+ * Light, single-column look: white background, blue accent and links.
+ * Change the palette below to restyle the whole site.
+ ******************************************************************************/
+
+:root {
+  --lp-ink: #1f2328; // headings, names
+  --lp-body: #3d444d; // body text
+  --lp-dim: #6b7280; // dates, meta
+  --lp-line: #e5e7eb; // dividers
+  --lp-dash: #eceef1; // dashed row separators
+  --lp-acc: #1a5fd0; // accent (blue): venue / role pills, hover, own-name underline
+  --lp-acc-bg: #e8f1fe; // venue / role pill background
+  --lp-link: #1f6feb; // links (blue)
+  --lp-bg: #ffffff; // page background
+  --lp-card: #f6f8fa; // thumbnails, code
+  --lp-nav-bg: rgba(255, 255, 255, 0.92);
+
+  color-scheme: light;
+  --global-bg-color: var(--lp-bg);
+  --global-code-bg-color: var(--lp-card);
+  --global-text-color: var(--lp-body);
+  --global-text-color-light: var(--lp-dim);
+  --global-theme-color: var(--lp-link);
+  --global-hover-color: var(--lp-acc);
+  --global-hover-text-color: #ffffff;
+  --global-footer-bg-color: var(--lp-bg);
+  --global-footer-text-color: var(--lp-dim);
+  --global-footer-link-color: var(--lp-link);
+  --global-divider-color: var(--lp-line);
+  --global-card-bg-color: var(--lp-card);
+  --global-highlight-color: var(--lp-acc);
+  --global-back-to-top-bg-color: rgba(0, 0, 0, 0.35);
+  --global-back-to-top-text-color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font:
+    16px/1.7 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  color: var(--lp-ink);
+}
+
+a,
+table.table a {
+  color: var(--lp-link);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--lp-link);
+    text-decoration: underline;
+  }
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  background-color: var(--lp-nav-bg) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lp-line);
+  opacity: 1;
+}
+
+.navbar.navbar-light {
+  .navbar-brand {
+    color: var(--lp-ink);
+    font-weight: 600;
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    color: var(--lp-dim);
+    font-size: 15px;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--lp-acc);
+    }
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    color: var(--lp-ink);
+    font-weight: 600;
+  }
+}
+
+/* ---------- home page ---------- */
+.lp-home {
+  // sections sit below the fixed navbar when jumped to
+  section,
+  header {
+    scroll-margin-top: 70px;
+  }
+}
+
+.lp-hero {
+  padding: 20px 0 8px;
+}
+
+.lp-name {
+  font-size: 38px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--lp-ink);
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.lp-name-alt {
+  color: var(--lp-dim);
+  font-weight: 400;
+  font-size: 0.6em;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+
+.lp-tagline {
+  font-size: 17px;
+  color: var(--lp-dim);
+  margin-bottom: 18px;
+
+  b {
+    color: var(--lp-ink);
+    font-weight: 600;
+  }
+}
+
+.lp-icons {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 14.5px;
+  margin-bottom: 26px;
+
+  a {
+    color: var(--lp-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &:hover {
+      color: var(--lp-acc);
+      text-decoration: none;
+    }
+  }
+}
+
+.lp-intro {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.lp-avatar {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+}
+
+.lp-bio {
+  flex: 1;
+  min-width: 280px;
+
+  p {
+    margin: 0 0 13px;
+  }
+
+  strong,
+  b {
+    color: var(--lp-ink);
+    font-weight: 600;
+  }
+}
+
+.lp-section {
+  padding: 34px 0 0;
+  border-top: 1px solid var(--lp-line);
+  margin-top: 34px;
+
+  > h2 {
+    font-size: 23px;
+    color: var(--lp-ink);
+    margin: 0 0 20px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+}
+
+.lp-more {
+  font-size: 14px;
+  font-weight: 400;
+  margin-left: 10px;
+  letter-spacing: 0;
+}
+
+/* news + timeline share the dashed-row list look */
+.lp-news,
+.lp-tl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 16px;
+    padding: 9px 0;
+    font-size: 15.5px;
+    border-bottom: 1px dashed var(--lp-dash);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.lp-news {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.lp-tl li {
+  gap: 20px;
+  padding: 11px 0;
+}
+
+.lp-date,
+.lp-when {
+  color: var(--lp-dim);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+
+.lp-date {
+  flex: 0 0 78px;
+}
+
+.lp-when {
+  flex: 0 0 150px;
+}
+
+.lp-what b {
+  color: var(--lp-ink);
+}
+
+.lp-sub {
+  color: var(--lp-dim);
+  font-size: 14.5px;
+}
+
+/* ---------- publications (cards from _layouts/bib.liquid) ---------- */
+.publications {
+  margin-top: 0;
+
+  ol.bibliography {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 30px;
+    }
+  }
+
+  h2.bibliography {
+    color: var(--lp-dim);
+    border-top: 1px solid var(--lp-line);
+  }
+}
+
+.lp-pub {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.lp-thumb {
+  flex: 0 0 190px;
+  height: 112px;
+  border-radius: 7px;
+  border: 1px solid var(--lp-line);
+  overflow: hidden;
+  background: var(--lp-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+
+  // figures are shown whole (not cropped) on white, since paper figures are often wide
+  &:has(img, video) {
+    padding: 4px;
+    background: #ffffff;
+  }
+
+  a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img,
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.lp-thumb-text {
+  color: var(--lp-dim);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.lp-meta {
+  flex: 1;
+  min-width: 0;
+
+  h3.title {
+    font-size: 17px;
+    margin: 0 0 5px;
+    color: var(--lp-ink);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .author {
+    font-size: 14.5px;
+    color: var(--lp-dim);
+    margin-bottom: 4px;
+
+    a {
+      color: var(--lp-dim);
+      text-decoration: underline dotted;
+    }
+  }
+
+  .lp-self {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--lp-ink);
+    border-bottom: 1.5px solid var(--lp-acc);
+  }
+
+  .periodical {
+    font-size: 14px;
+    color: var(--lp-dim);
+    margin-bottom: 8px;
+  }
+
+  .links {
+    a {
+      font-size: 14px;
+      margin-right: 14px;
+      color: var(--lp-link);
+    }
+  }
+
+  .abstract.hidden,
+  .bibtex.hidden {
+    display: none;
+    margin-top: 8px;
+
+    &.open {
+      display: block;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--lp-body);
+    }
+  }
+}
+
+.lp-venue {
+  display: inline-block;
+  background: var(--lp-acc-bg);
+  color: var(--lp-acc);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+
+  a {
+    color: var(--lp-acc);
+  }
+}
+
+.lp-star {
+  color: #b08800;
+}
+
+.lp-role {
+  display: inline-block;
+  background: var(--lp-acc-bg);
+  color: var(--lp-acc);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 7px;
+  letter-spacing: 0.3px;
+  vertical-align: 1px;
+}
+
+.lp-tldr {
+  font-size: 14.5px;
+  color: var(--lp-dim);
+  margin: 7px 0 9px;
+  line-height: 1.6;
+  border-left: 2px solid var(--lp-line);
+  padding-left: 11px;
+}
+
+/* ---------- footer ---------- */
+footer.sticky-bottom {
+  border-top: 1px solid var(--lp-line);
+  color: var(--lp-dim);
+  font-size: 14px;
+  padding: 30px 0 50px;
+
+  .container,
+  .container * {
+    color: var(--lp-dim);
+  }
+
+  a {
+    color: var(--lp-link) !important;
+  }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .lp-name {
+    font-size: 30px;
+  }
+
+  .lp-pub {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lp-thumb {
+    flex: none;
+    width: 100%;
+    height: 150px;
+  }
+
+  .lp-news li,
+  .lp-tl li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lp-date,
+  .lp-when {
+    flex: none;
+  }
+}

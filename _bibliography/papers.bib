@@ -1,0 +1,85 @@
+---
+---
+
+% Custom fields used by this site (hidden from the "Bib" export via filtered_bibtex_keywords):
+%   abbr      -> venue pill, e.g. {ASIACCS 2026}
+%   role      -> small badge after the venue, e.g. {First Author}
+%   highlight -> gold text after the venue, e.g. {Best Paper}
+%   tldr      -> one-sentence summary shown under the venue line
+%   preview   -> thumbnail in assets/img/publication_preview/ (png/jpg/gif/mp4)
+%   selected  -> {true} to show on the home page
+% Source: Google Scholar profile tigrsZ8AAAAJ + arXiv abstract pages.
+
+@inproceedings{qi2026exploring,
+  abbr      = {ACSAC 2026},
+  role      = {First Author},
+  title     = {Exploring Early Vulnerability Analysis via Automatic Identification of Vulnerability-Introducing Commits},
+  author    = {Qi, Weiliang and Wang, Shu and Li, Youpeng and Guo, Ela and Wang, Xinda},
+  booktitle = {Annual Computer Security Applications Conference (ACSAC)},
+  year      = {2026},
+  arxiv     = {2611.26739},
+  tldr      = {Traces vulnerabilities back to the commits that introduced them with D-SZZ, and shows that detectors trained on code from just before the fix often fail to detect the vulnerability as originally introduced.},
+  selected  = {true}
+}
+
+@inproceedings{qi2026whynot,
+  abbr      = {ESORICS 2026},
+  role      = {First Author},
+  title     = {Why Not Fix It Once and for All? An Empirical Study of Multiple Patches for Vulnerability Fixes in Open-Source Software},
+  author    = {Qi, Weiliang and Li, Youpeng and Wang, Xinda},
+  booktitle = {European Symposium on Research in Computer Security (ESORICS)},
+  pages     = {577--598},
+  year      = {2026},
+  arxiv     = {2607.13206},
+  dataset   = {https://huggingface.co/datasets/XSec-Lab/MultiPatch},
+  tldr      = {Manually examines 1,646 multi-patch vulnerability fixes to explain why one patch is often not enough, deriving a taxonomy of root causes and testing whether existing detectors can tell when a vulnerability is truly fixed.},
+  selected  = {true}
+}
+
+@inproceedings{li2026revisiting,
+  abbr      = {ASIACCS 2026},
+  title     = {Revisiting Pre-trained Language Models for Vulnerability Detection},
+  author    = {Li, Youpeng and Qi, Weiliang and Wang, Xuyu and Yu, Fuxun and Wang, Xinda},
+  booktitle = {Proceedings of the ACM Asia Conference on Computer and Communications Security (ASIACCS)},
+  year      = {2026},
+  doi       = {10.1145/3779208.3785291},
+  html      = {https://dl.acm.org/doi/abs/10.1145/3779208.3785291},
+  tldr      = {Re-evaluates 18 pre-trained language models with a leakage-free pipeline: models pre-trained to capture code syntax and semantics perform best, yet all still struggle with complex dependencies and semantic-preserving code changes, and input truncation silently introduces labeling errors.},
+  selected  = {true}
+}
+
+@inproceedings{rath2025natgvd,
+  abbr      = {TPS-ISA 2025},
+  role      = {Co-First Author},
+  title     = {NatGVD: Natural Adversarial Example Attack towards Graph-based Vulnerability Detection},
+  author    = {Rath*, Avilash and Qi*, Weiliang and Li, Youpeng and Wang, Xinda},
+  note      = {* Equal contribution},
+  booktitle = {IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS-ISA)},
+  year      = {2025},
+  arxiv     = {2510.04987},
+  tldr      = {Evades graph-based vulnerability detectors without injecting dead code: natural, developer-like rewrites of conditions, loops and assignments reach up to 53.04% evasion and stay effective against adversarial training and ensemble defenses.},
+  selected  = {true}
+}
+
+@misc{li2025vulpo,
+  abbr      = {Preprint},
+  title     = {VULPO: Context-Aware Vulnerability Detection via On-Policy LLM Optimization},
+  author    = {Li, Youpeng and Yu, Fuxun and Qi, Weiliang and Wang, Xinda},
+  journal   = {arXiv preprint arXiv:2511.11896},
+  year      = {2025},
+  arxiv     = {2511.11896},
+  tldr      = {Rewards the reasoning, not just the verdict: a 4B model trained with process-aware on-policy RL becomes competitive with DeepSeek-V3.1, a model about 150x larger, while label-only rewards can collapse into calling everything safe.},
+  selected  = {true}
+}
+
+@inproceedings{qi2024enhancing,
+  abbr      = {SecureComm 2024},
+  role      = {First Author},
+  title     = {Enhancing Pre-Trained Language Models for Vulnerability Detection via Semantic-Preserving Data Augmentation},
+  author    = {Qi, Weiliang and Cao, Jiahao and Poddar, Darsh and Li, Sophia and Wang, Xinda},
+  booktitle = {EAI International Conference on Security and Privacy in Communication Networks (SecureComm)},
+  year      = {2024},
+  arxiv     = {2410.00249},
+  tldr      = {Rewrites real vulnerable code the way a developer naturally would, growing Big-Vul 17x and lifting GraphCodeBERT's F1 by 23.6%, and beats synthetic augmentation by 51.1% F1.},
+  selected  = {true}
+}

@@ -1,51 +1,38 @@
-# Academic Pages
+# s3c0nd.github.io
 
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
+Personal academic homepage of Weiliang Qi, built with [al-folio](https://github.com/alshedivat/al-folio) v1
+and restyled as a dark, single-page layout.
 
-Academic Pages is a Github Pages template for academic websites.
+## Where things live
 
-# Getting Started
+| What                                   | File                                   |
+| -------------------------------------- | -------------------------------------- |
+| Name, URL, nav anchors, site options   | `_config.yml`                          |
+| Bio, tagline, contact links, photo     | `_pages/about.md` (photo in `assets/img/`) |
+| Publications                           | `_bibliography/papers.bib`             |
+| Publication thumbnails                 | `assets/img/publication_preview/` + `preview = {file.png}` in the bib entry |
+| News                                   | `_news/*.md` (one file per item)       |
+| Experience / Education / Awards        | `_data/timeline.yml`                   |
+| Colors and layout                      | `_sass/_custom.scss`                   |
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+Extra bibtex fields understood by the publication cards: `abbr` (venue pill), `role` (e.g. `First Author`),
+`highlight` (e.g. `Oral`), `tldr` (one-line summary), `selected = {true}` (show on the home page),
+plus `pdf`, `arxiv`, `html`, `doi`, `code`, `dataset`, `website`, `video`, `slides`, `poster`, `abstract`, `bibtex_show`.
 
-See more info at https://academicpages.github.io/
+## Local overrides of al-folio gem files
 
-## Running Locally
+al-folio v1 ships its layouts and styles in the `al_folio_core` gem. This site overrides:
 
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
+- `_layouts/about.liquid` – single-page home (hero, news, publications, timeline)
+- `_layouts/bib.liquid` – publication cards
+- `_includes/header.liquid` – adds `nav_anchors` links to the navbar
+- `assets/css/main.scss` – adds `@use "custom";`
 
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distribution and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+After upgrading the gem, compare these with the upstream versions (`bundle exec al-folio upgrade overrides audit`).
 
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
+## Build and deploy
 
-# Maintenance
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and pushes it to the `gh-pages`
+branch. In the repository settings, set **Pages → Source** to *Deploy from a branch*, branch `gh-pages`, folder `/`.
 
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
-
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
-
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
+Local preview: `bundle install && bundle exec jekyll serve`, then open http://localhost:4000/.

@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{%- comment -%}
+  Local override of al_folio_core's _layouts/about.liquid.
+  Single-page home: hero (name, tagline, contact row, photo + bio), then
+  News, Publications and timeline sections (Experience / Education / Awards
+  from _data/timeline.yml). Styles live in _sass/_custom.scss.
+{%- endcomment -%}
+<div class="lp-home">
+  <header id="about" class="lp-hero">
+    <h1 class="lp-name">
+      {{ site.first_name }}
+      {{ site.middle_name }}
+      {{ site.last_name }}
+      {%- if page.chinese_name %} <span class="lp-name-alt">{{ page.chinese_name }}</span>{% endif %}
+    </h1>
+    {% if page.subtitle %}
+      <div class="lp-tagline">{{ page.subtitle }}</div>
+    {% endif %}
+
+    {% if page.links %}
+      <div class="lp-icons">
+        {% for l in page.links %}
+          <a href="{{ l.url }}"
+            >{% if l.icon %}<i class="{{ l.icon }}"></i>{% endif %} {{ l.label }}</a
+          >
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="lp-intro">
+      {% if page.profile and page.profile.image %}
+        <img
+          class="lp-avatar"
+          src="{{ page.profile.image | prepend: 'assets/img/' | relative_url }}"
+          alt="{{ site.first_name }} {{ site.last_name }}"
+          loading="eager"
+        >
+      {% endif %}
+      <div class="lp-bio">{{ content }}</div>
+    </div>
+  </header>
+
+  {% if page.announcements and page.announcements.enabled and site.news.size > 0 %}
+    <section id="news" class="lp-section">
+      <h2>News</h2>
+      <ul class="lp-news">
+        {% assign news = site.news | reverse %}
+        {% assign news_limit = page.announcements.limit | default: news.size %}
+        {% for item in news limit: news_limit %}
+          <li>
+            <span class="lp-date">{{ item.date | date: '%b %Y' }}</span>
+            <span>
+              {%- if item.inline -%}
+                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+              {%- else -%}
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {%- endif -%}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section id="publications" class="lp-section">
+    <h2>Publications</h2>
+    <div class="publications">
+      {% if page.selected_papers %}
+        {% bibliography --group_by none --query @*[selected=true]* %}
+      {% else %}
+        {% bibliography --group_by none %}
+      {% endif %}
+    </div>
+  </section>
+
+  {% assign timeline_sections = 'experience,education,awards' | split: ',' %}
+  {% for key in timeline_sections %}
+    {% assign items = site.data.timeline[key] %}
+    {% if items and items.size > 0 %}
+      <section id="{{ key }}" class="lp-section">
+        <h2>{{ key | capitalize }}</h2>
+        <ul class="lp-tl">
+          {% for it in items %}
+            <li>
+              <span class="lp-when">{{ it.when }}</span>
+              <span class="lp-what">
+                <b>{{ it.title }}</b>
+                {%- if it.org %} — {{ it.org }}{% endif %}
+                {% if it.desc %}
+                  <br><span class="lp-sub">{{ it.desc }}</span>
+                {% endif %}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>

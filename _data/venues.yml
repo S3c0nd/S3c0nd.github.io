@@ -1,0 +1,5 @@
+# Venue badge colors/links, keyed by the `abbr` field in _bibliography/papers.bib.
+# Example:
+# "ASIACCS 2026":
+#   url: https://asiaccs2026.github.io/
+{}

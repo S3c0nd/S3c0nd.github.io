@@ -1,0 +1,22 @@
+# Sections rendered on the home page as a timeline (see _layouts/about.liquid).
+# Each section is shown only when it has at least one item.
+# Fields: when, title, org, desc (all optional except title; HTML allowed in desc).
+
+experience: []
+#  - when: May – Aug 2025
+#    title: Research Intern
+#    org: Some Company
+#    desc: What you worked on.
+
+education:
+  - when: Jan 2024 – Present
+    title: Ph.D. in Computer Science
+    org: The University of Texas at Dallas
+    desc: Advised by <a href="https://www.xindawang.org/">Prof. Xinda Wang</a>.
+  - when: Sep 2013 – Jul 2017
+    title: B.S.
+    org: University of Electronic Science and Technology of China (UESTC)
+
+awards: []
+#  - when: 2024
+#    title: Some Scholarship
