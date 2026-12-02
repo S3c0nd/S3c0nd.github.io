@@ -1,0 +1,4 @@
+# Social links (rendered by the jekyll-socials plugin, e.g. on the /publications/ page).
+# The contact row on the home page is configured in _pages/about.md (`links:`).
+email: Weiliang.Qi@utdallas.edu
+scholar_userid: tigrsZ8AAAAJ

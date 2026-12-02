@@ -1,0 +1,6 @@
+# Link co-author names in the publication list, keyed by lowercase last name.
+# Example:
+# "wang":
+#   - firstname: ["Xinda", "X."]
+#     url: https://example.edu/~xinda
+{}

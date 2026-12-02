@@ -1,0 +1,139 @@
+---
+---
+{%- comment -%}
+  Local override of al_folio_core's _layouts/bib.liquid: renders each entry as a
+  card (thumbnail | venue pill + role badge, title, authors, venue line, tldr, links).
+  Extra bibtex fields: abbr, role, highlight, tldr, preview, plus the usual
+  pdf / arxiv / html / doi / code / dataset / website / video / slides / poster / abstract / bibtex_show.
+{%- endcomment -%}
+<div class="lp-pub">
+  {% if site.enable_publication_thumbnails %}
+    <div class="lp-thumb">
+      {% if entry.preview %}
+        {% if entry.preview contains '://' %}
+          {% assign preview_path = entry.preview %}
+        {% else %}
+          {% assign preview_path = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
+        {% endif %}
+        {% assign preview_ext = entry.preview | split: '.' | last | split: '?' | first | downcase %}
+        {% if preview_ext == 'mp4' or preview_ext == 'webm' %}
+          <video src="{{ preview_path }}" autoplay loop muted playsinline></video>
+        {% else %}
+          <a href="{{ preview_path }}" title="Open full figure"
+            ><img src="{{ preview_path }}" alt="{{ entry.title | strip_html | escape }}" loading="lazy"
+          ></a>
+        {% endif %}
+      {% else %}
+        <span class="lp-thumb-text">{{ entry.abbr | default: entry.year }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div id="{{ entry.key }}" class="lp-meta">
+    {% if entry.abbr %}
+      {% assign venue = site.data.venues[entry.abbr] %}
+      <span class="lp-venue">
+        {%- if venue.url -%}
+          <a href="{{ venue.url }}">{{ entry.abbr }}</a>
+        {%- else -%}
+          {{ entry.abbr }}
+        {%- endif -%}
+        {%- if entry.highlight %} <span class="lp-star">★ {{ entry.highlight }}</span>{% endif -%}
+      </span>
+    {% endif %}
+    {% if entry.role %}<span class="lp-role">{{ entry.role }}</span>{% endif %}
+
+    <h3 class="title">{{ entry.title }}</h3>
+
+    <div class="author">
+      {%- for author in entry.author_array -%}
+        {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- assign author_is_self = false -%}
+        {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+          {%- assign author_is_self = true -%}
+        {%- endif -%}
+        {%- assign coauthor_url = null -%}
+        {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+        {%- if site.data.coauthors[clean_last_name] -%}
+          {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+            {%- if coauthor.firstname contains author.first -%}
+              {%- assign coauthor_url = coauthor.url -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if author_is_self -%}
+          <em class="lp-self">{{ author.first }} {{ author_last_html }}</em>
+        {%- elsif coauthor_url -%}
+          <a href="{{ coauthor_url }}">{{ author.first }} {{ author_last_html }}</a>
+        {%- else -%}
+          {{ author.first }} {{ author_last_html }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {% assign where_venue = entry.booktitle | default: entry.journal | default: entry.school %}
+    {%- capture where -%}
+      {%- if where_venue -%}
+        {{- where_venue -}}
+        {%- if entry.year %}, {{ entry.year }}{% endif -%}
+      {%- else -%}
+        {{- entry.year -}}
+      {%- endif -%}
+      {%- if entry.note %} · {{ entry.note }}{% endif -%}
+    {%- endcapture -%}
+    {% assign where = where | strip %}
+    {% if where != '' %}
+      <div class="periodical">{{ where }}</div>
+    {% endif %}
+
+    {% if entry.tldr %}
+      <div class="lp-tldr">{{ entry.tldr }}</div>
+    {% endif %}
+
+    <div class="links">
+      {%- if entry.pdf -%}
+        {%- if entry.pdf contains '://' -%}
+          <a href="{{ entry.pdf }}">Paper</a>
+        {%- else -%}
+          <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">Paper</a>
+        {%- endif -%}
+      {%- elsif entry.arxiv -%}
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}">Paper</a>
+      {%- elsif entry.html -%}
+        <a href="{{ entry.html }}">Paper</a>
+      {%- elsif entry.doi -%}
+        <a href="https://doi.org/{{ entry.doi }}">Paper</a>
+      {%- endif -%}
+      {%- if entry.arxiv and entry.pdf %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif -%}
+      {%- if entry.website %}<a href="{{ entry.website }}">Project</a>{% endif -%}
+      {%- if entry.code %}<a href="{{ entry.code }}">Code</a>{% endif -%}
+      {%- if entry.dataset %}<a href="{{ entry.dataset }}">Dataset</a>{% endif -%}
+      {%- if entry.video %}<a href="{{ entry.video }}">Video</a>{% endif -%}
+      {%- if entry.slides -%}
+        {%- if entry.slides contains '://' %}<a href="{{ entry.slides }}">Slides</a>{% else %}<a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}">Slides</a>{% endif -%}
+      {%- endif -%}
+      {%- if entry.poster -%}
+        {%- if entry.poster contains '://' %}<a href="{{ entry.poster }}">Poster</a>{% else %}<a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}">Poster</a>{% endif -%}
+      {%- endif -%}
+      {%- if entry.abstract %}<a class="abstract" href="#" role="button">Abstract</a>{% endif -%}
+      {%- if entry.bibtex_show %}<a class="bibtex" href="#" role="button">BibTeX</a>{% endif -%}
+    </div>
+
+    {% if entry.abstract %}
+      <div class="abstract hidden">
+        <p>{{ entry.abstract }}</p>
+      </div>
+    {% endif %}
+
+    {% if entry.bibtex_show %}
+      <div class="bibtex hidden">
+        {% highlight bibtex %}
+        {{- entry.bibtex | hideCustomBibtex -}}
+      {% endhighlight %}
+      </div>
+    {% endif %}
+  </div>
+</div>
