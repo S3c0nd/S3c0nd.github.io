@@ -31,4 +31,4 @@ I am a PhD candidate in Computer Science at the University of Texas at Dallas, a
 
 My research focuses on **AI for software security**, especially **vulnerability detection** and **security patch analysis**. I am always happy to discuss ideas or collaborate with peers in the field.
 
-**I am currently looking for research internship positions for Summer 2027.** Feel free to reach out!
+**I am currently looking for an internship position for Summer 2027.** Feel free to reach out!
